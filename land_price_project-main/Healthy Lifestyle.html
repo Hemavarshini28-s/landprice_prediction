@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Healthy Lifestyle - Land Price Prediction</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+        }
+        .main-content {
+            padding: 20px;
+            text-align: center;
+        }
+        .form-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 60%;
+            margin: 0 auto;
+        }
+        .form-container input[type="checkbox"],
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-container button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .form-container button:hover {
+            background-color: #45a049;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        .amenities-container {
+            text-align: left;
+            margin-top: 20px;
+        }
+        .amenities-container label {
+            margin-right: 15px;
+            font-size: 18px;
+        }
+        .back-button {
+            background-color: #333;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 18px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .back-button:hover {
+            background-color: #555;
+        }
+        .result-box {
+            background-color: #fff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Healthy Lifestyle - Land Price Prediction</h1>
+    <p>Discover how the surrounding health infrastructure can affect land prices.</p>
+</header>
+
+<div class="main-content">
+    <h2>Check the health-related amenities nearby</h2>
+    <div class="form-container">
+        <form id="healthForm">
+            <div class="amenities-container">
+                <h3>Health Amenities:</h3>
+                <label><input type="checkbox" name="health_amenities" value="hospitals_nearby"> Hospitals Nearby</label><br>
+                <label><input type="checkbox" name="health_amenities" value="health_centers"> Health Centers</label><br>
+                <label><input type="checkbox" name="health_amenities" value="gym_facilities"> Gym Facilities</label><br>
+                <label><input type="checkbox" name="health_amenities" value="parks_for_exercise"> Parks for Exercise</label><br>
+                <label><input type="checkbox" name="health_amenities" value="public_health_services"> Public Health Services</label><br>
+                <label><input type="checkbox" name="health_amenities" value="wellness_centers"> Wellness Centers</label><br>
+                <label><input type="checkbox" name="health_amenities" value="nearby_doctors"> Nearby Doctors</label><br>
+            </div>
+            
+            <button type="button" onclick="checkAvailability()">Check Availability</button>
+        </form>
+        
+        <!-- Display Results -->
+        <div id="resultBox" class="result-box">Select amenities and click "Check Availability" to see results.</div>
+    </div>
+
+    <!-- Back button to go back to the main land price prediction page -->
+    <a href="index.html" class="back-button">Back to Main Page</a>
+</div>
+
+<footer>
+    <p>&copy; 2025 Land Price Prediction. All Rights Reserved.</p>
+</footer>
+
+<script>
+    function checkAvailability() {
+        let selectedAmenities = [];
+        let checkboxes = document.querySelectorAll('input[name="health_amenities"]:checked');
+        checkboxes.forEach((checkbox) => {
+            selectedAmenities.push(checkbox.value);
+        });
+
+        let areasWithMedicalFacilities = {
+            "Adyar": ["hospitals_nearby", "health_centers", "nearby_doctors", "public_health_services"],
+            "Velachery": ["hospitals_nearby", "parks_for_exercise", "gym_facilities"],
+            "Guindy": ["health_centers", "wellness_centers", "public_health_services"],
+            "Anna Nagar": ["hospitals_nearby", "gym_facilities", "parks_for_exercise", "nearby_doctors"],
+            "T. Nagar": ["public_health_services", "wellness_centers", "health_centers"],
+            "Nungambakkam": ["hospitals_nearby", "wellness_centers", "parks_for_exercise"],
+            "Perungudi": ["health_centers", "gym_facilities", "hospitals_nearby"],
+            "Tambaram": ["hospitals_nearby", "public_health_services", "nearby_doctors"],
+            "Kodambakkam": ["wellness_centers", "parks_for_exercise", "health_centers"],
+            "Thiruvanmiyur": ["hospitals_nearby", "gym_facilities", "public_health_services"]
+        };
+
+        let matchedAreas = [];
+
+        for (let area in areasWithMedicalFacilities) {
+            let facilities = areasWithMedicalFacilities[area];
+            let matches = selectedAmenities.filter(amenity => facilities.includes(amenity)).length;
+
+            if (matches > 0) {
+                matchedAreas.push(`${area} (${matches} amenities matched)`);
+            }
+        }
+
+        let resultBox = document.getElementById("resultBox");
+        if (matchedAreas.length > 0) {
+            resultBox.innerHTML = `<strong>Best areas with medical facilities:</strong><br>` + matchedAreas.join("<br>");
+        } else {
+            resultBox.innerHTML = "No matching areas found. Try selecting more amenities.";
+        }
+    }
+</script>
+
+</body>
+</html>

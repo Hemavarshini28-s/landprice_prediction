@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Buying Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px;
+        }
+        #chat-container {
+            width: 400px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        #messages {
+            height: 300px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        #user-input {
+            width: 80%;
+            padding: 5px;
+        }
+        button {
+            padding: 5px 10px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Land Buying Assistant</h2>
+    <div id="chat-container">
+        <div id="messages"></div>
+        <input type="text" id="user-input" placeholder="Ask about land options...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let inputField = document.getElementById("user-input");
+            let message = inputField.value;
+            if (!message) return;
+
+            let chatBox = document.getElementById("messages");
+            chatBox.innerHTML += `<div><strong>You:</strong> ${message}</div>`;
+            inputField.value = "";
+            
+            setTimeout(() => {
+                let reply = getChatbotReply(message);
+                chatBox.innerHTML += `<div><strong>vista:</strong> ${reply}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1000);
+        }
+
+        function getChatbotReply(message) {
+            if (message.toLowerCase().includes("cheap")) {
+                return "I recommend looking at rural areas where prices are lower.";
+            } else if (message.toLowerCase().includes("city")) {
+                return "Land in cities is more expensive but has better investment potential.";
+            } else if (message.toLowerCase().includes("investment")) {
+                return "For long-term investment, I suggest looking at growing suburban areas.";
+             }
+             else if (message.toLowerCase().includes("hi")){
+                return "hello how may I help You ";
+            }
+            else {
+                return "Can you please specify your budget and preferred location?";
+            }
+        }
+    </script>
+</body>
+</html>
